@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://ccj5x2vod0xah"]
+
+[ext_resource type="Texture2D" uid="uid://b208osb3dr7tb" path="res://knife-effects1-sheet.png" id="1_o2r6j"]
+[ext_resource type="Script" uid="uid://bsflrone3o6jn" path="res://knife_swing.gd" id="2_va0ml"]
+
+[sub_resource type="Animation" id="Animation_o2r6j"]
+length = 2.5333333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.53333336, 1, 1.5000001, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4]
+}
+
+[sub_resource type="Animation" id="Animation_6f157"]
+resource_name = "new_animation"
+
+[sub_resource type="Animation" id="Animation_va0ml"]
+resource_name = "swing"
+length = 2.5333333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6f157"]
+_data = {
+&"RESET": SubResource("Animation_o2r6j"),
+&"new_animation": SubResource("Animation_6f157"),
+&"swing": SubResource("Animation_va0ml")
+}
+
+[node name="Node2D" type="Node2D" unique_id=2051803138]
+
+[node name="Knife Swing" type="Sprite2D" parent="." unique_id=1879887349]
+texture_filter = 1
+texture = ExtResource("1_o2r6j")
+offset = Vector2(10, 0)
+hframes = 5
+script = ExtResource("2_va0ml")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Knife Swing" unique_id=353102528]
+libraries/ = SubResource("AnimationLibrary_6f157")
+speed_scale = 10.0
